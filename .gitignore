@@ -1,0 +1,17 @@
+node_modules/
+dist/
+media/webview.js
+media/webview.css
+media/webview.js.map
+media/webview.css.map
+preview/out/
+preview/webview.js
+preview/webview.css
+preview/webview.js.map
+preview/webview.css.map
+preview/sprites.js
+preview/sprites.css
+preview/sprites.js.map
+preview/sprites.css.map
+*.vsix
+.vscode-test/

@@ -1,0 +1,48 @@
+html,
+body {
+  height: 100%;
+}
+
+.preview-controls {
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(126, 226, 209, 0.35);
+  border-radius: 8px;
+  background: rgba(2, 14, 19, 0.92);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  font: 10px/1 "Segoe UI", system-ui, sans-serif;
+  color: #b9e9e2;
+}
+
+.preview-controls[hidden] {
+  display: none;
+}
+
+.preview-label {
+  padding: 0 5px;
+  font-family: Consolas, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.preview-controls button {
+  padding: 4px 7px;
+  border: 1px solid rgba(126, 226, 209, 0.25);
+  border-radius: 5px;
+  background: rgba(126, 226, 209, 0.1);
+  color: #d9f7f0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.preview-controls button:hover {
+  background: rgba(126, 226, 209, 0.2);
+}

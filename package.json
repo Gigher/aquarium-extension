@@ -1,0 +1,92 @@
+{
+  "name": "aqua-dev",
+  "displayName": "Aqua Dev",
+  "description": "A calm pixel-art aquarium and fish companion for developers.",
+  "version": "0.1.0",
+  "publisher": "aqua-dev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "aquarium",
+    "fish",
+    "pixel art",
+    "chill",
+    "pet",
+    "tamagotchi"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aquarium",
+          "title": "Aquarium",
+          "icon": "media/aquarium.svg"
+        }
+      ]
+    },
+    "views": {
+      "aquarium": [
+        {
+          "id": "aquarium.view",
+          "name": "Tank",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aquarium.open",
+        "title": "Open Aquarium",
+        "category": "Aqua Dev"
+      },
+      {
+        "command": "aquarium.feed",
+        "title": "Feed Fish",
+        "category": "Aqua Dev"
+      },
+      {
+        "command": "aquarium.adopt",
+        "title": "Adopt Fish",
+        "category": "Aqua Dev"
+      },
+      {
+        "command": "aquarium.reset",
+        "title": "Reset Tank",
+        "category": "Aqua Dev"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "check": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types \"tests/**/*.test.ts\"",
+    "preview": "node esbuild.mjs --preview && node preview/capture.mjs",
+    "preview:serve": "node esbuild.mjs --preview && node preview/serve.mjs",
+    "e2e": "npm run build && node --experimental-strip-types preview/vscode-e2e.ts",
+    "package": "npm run check && npm run test && npm run build && vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}

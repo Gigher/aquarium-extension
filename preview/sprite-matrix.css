@@ -1,0 +1,151 @@
+body.sprite-body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 20% 0%, #0d3441 0%, transparent 48%),
+    #061a22;
+  color: #e6f7f3;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.sprite-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+.sprite-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(126, 226, 209, 0.2);
+}
+
+.sprite-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.sprite-lede {
+  margin: 0;
+  color: #8ec2c4;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+.species-block {
+  margin-top: 24px;
+}
+
+.species-block-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.species-block-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.species-block-tagline {
+  margin: 0;
+  color: #8ec2c4;
+  font-size: 11px;
+}
+
+.variant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 12px;
+}
+
+.variant-block {
+  padding: 10px;
+  border: 1px solid rgba(126, 226, 209, 0.16);
+  border-radius: 12px;
+  background: rgba(3, 24, 31, 0.55);
+}
+
+.variant-block-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.palette-chip {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+}
+
+.variant-name {
+  margin: 0;
+  color: #ffd786;
+  font-family: Consolas, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.frame-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sprite-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  padding: 7px 5px 5px;
+  border: 1px solid rgba(126, 226, 209, 0.11);
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(126, 226, 209, 0.1), transparent 70%),
+    rgba(2, 15, 20, 0.55);
+}
+
+.sprite-canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.sprite-caption {
+  display: flex;
+  gap: 6px;
+  color: #7fb4b8;
+  font-family: Consolas, monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.03em;
+}
+
+.sprite-stage {
+  color: #d5f5ee;
+}
+
+.sprite-size {
+  opacity: 0.55;
+}
+
+@media (max-width: 520px) {
+  .sprite-page {
+    padding: 14px;
+  }
+
+  .variant-grid {
+    grid-template-columns: 1fr;
+  }
+}

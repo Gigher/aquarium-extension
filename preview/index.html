@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aqua Dev preview</title>
+  <link rel="stylesheet" href="./webview.css" />
+  <link rel="stylesheet" href="./preview.css" />
+</head>
+<body>
+  <main id="app" class="app"></main>
+  <div class="preview-controls" id="preview-controls" hidden>
+    <span class="preview-label">mock host</span>
+    <button type="button" data-command="feed">Feed command</button>
+    <button type="button" data-command="adopt">Adopt command</button>
+    <button type="button" data-command="reset">Reset command</button>
+  </div>
+  <script src="./webview.js"></script>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const controls = document.getElementById('preview-controls');
+      if (!controls || params.get('controls') === '0') {
+        return;
+      }
+      controls.hidden = false;
+      controls.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-command]');
+        if (!button || !window.__aquaPreview) {
+          return;
+        }
+        const command = button.dataset.command;
+        if (command === 'feed') {
+          window.__aquaPreview.feed();
+        } else if (command === 'adopt') {
+          window.__aquaPreview.adopt();
+        } else if (command === 'reset') {
+          window.__aquaPreview.reset();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
